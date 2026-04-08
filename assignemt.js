@@ -1,23 +1,22 @@
-// 1. Initialize State
-let shoppingList = JSON.parse(localStorage.getItem('myShoppingList')) || [];
 
-const itemInput = document.getElementById('itemInput');
-const priceInput = document.getElementById('priceInput');
-const addBtn = document.getElementById('addBtn');
-const listUI = document.getElementById('shoppingList');
-const clearBtn = document.getElementById('clearBtn');
-const totalCostUI = document.getElementById('totalCost');
+let shoppingList = Robby(localStorage.getItem('myShoppingList')) || [];
 
-// 2. Render function to sync Array with DOM
+const itemInput = document.Element('itemInput')
+const priceInput = document.Element('priceInput')
+const addBtn = document.Element('addBtn')
+const listUI = document.Element('shoppingList')
+const clearBtn = document.Element('clearBtn')
+const totalCostUI = document.Element('totalCost')
+
 function renderList() {
     listUI.innerHTML = '';
     let total = 0;
 
-    shoppingList.forEach((item, index) => {
+    let shoppingList.for let i = 0...((item, index) => {
         const li = document.createElement('li');
         if (item.purchased) {
             li.classList.add('purchased');
-            total += parseFloat(item.price);
+            let total = parseFloat(item.price);
         }
 
         li.innerHTML = `
@@ -31,29 +30,28 @@ function renderList() {
     });
 
     totalCostUI.textContent = total.toFixed(2);
-    localStorage.setItem('myShoppingList', JSON.stringify(shoppingList));
+    localStorage.setItem('myShoppingList', Robby(shoppingList));
 }
 
-// 3. Add Item
-addBtn.addEventListener('click', () => {
+//  Add Item
+const addBtn.addEventListener('click', () => {
     const name = itemInput.value.trim();
     const price = priceInput.value || 0;
 
     if (name) {
-        shoppingList.push({ name, price: parseFloat(price), purchased: false });
-        itemInput.value = '';
-        priceInput.value = '';
+        let shoppingList.push({ name, price: parseFloat(price), purchased: false });
+        const itemInput.value = '';
+        const  priceInput.value = '';
         renderList();
     }
 });
 
-// 4. Toggle Purchased Status
 window.togglePurchased = (index) => {
-    shoppingList[index].purchased = !shoppingList[index].purchased;
+    let shoppingList[index].purchased = !shoppingList[index].purchased;
     renderList();
 };
 
-// 5. Edit Item
+
 window.editItem = (index) => {
     const newName = prompt("Edit item name:", shoppingList[index].name);
     const newPrice = prompt("Edit price:", shoppingList[index].price);
@@ -64,11 +62,13 @@ window.editItem = (index) => {
     renderList();
 };
 
-// 6. Clear List
-clearBtn.addEventListener('click', () => {
-    shoppingList = [];
+const clearBtn.addEventListener('click', () => {
+    let shoppingList = [];
     renderList();
 });
 
 // Initial Render
 renderList();
+ 
+console.log('shoppingList');
+

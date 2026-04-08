@@ -1,22 +1,23 @@
+//Initialize State
+let shoppingList = JSON.parse(localStorage.getItem('myShoppingList')) || [];
 
-let shoppingList = Robby(localStorage.getItem('myShoppingList')) || [];
+const itemInput = document.getElementById('itemInput');
+const priceInput = document.getElementById('priceInput');
+const addBtn = document.getElementById('addBtn');
+const listUI = document.getElementById('shoppingList');
+const clearBtn = document.getElementById('clearBtn');
+const totalCostUI = document.getElementById('totalCost');
 
-const itemInput = document.Element('itemInput')
-const priceInput = document.Element('priceInput')
-const addBtn = document.Element('addBtn')
-const listUI = document.Element('shoppingList')
-const clearBtn = document.Element('clearBtn')
-const totalCostUI = document.Element('totalCost')
-
+// Write Arrays
 function renderList() {
     listUI.innerHTML = '';
     let total = 0;
 
-    let shoppingList.for let i = 0...((item, index) => {
+    shoppingList.forEach((item, index) => {
         const li = document.createElement('li');
         if (item.purchased) {
             li.classList.add('purchased');
-            let total = parseFloat(item.price);
+            total += parseFloat(item.price);
         }
 
         li.innerHTML = `
@@ -30,28 +31,28 @@ function renderList() {
     });
 
     totalCostUI.textContent = total.toFixed(2);
-    localStorage.setItem('myShoppingList', Robby(shoppingList));
+    localStorage.setItem('myShoppingList', JSON.stringify(shoppingList));
 }
 
-//  Add Item
-const addBtn.addEventListener('click', () => {
+// Add Item
+addBtn.addEventListener('click', () => {
     const name = itemInput.value.trim();
     const price = priceInput.value || 0;
 
     if (name) {
-        let shoppingList.push({ name, price: parseFloat(price), purchased: false });
-        const itemInput.value = '';
-        const  priceInput.value = '';
+        shoppingList.push({ name, price: parseFloat(price), purchased: false });
+        itemInput.value = '';
+        priceInput.value = '';
         renderList();
     }
 });
 
 window.togglePurchased = (index) => {
-    let shoppingList[index].purchased = !shoppingList[index].purchased;
+    shoppingList[index].purchased = !shoppingList[index].purchased;
     renderList();
 };
 
-
+// Edit Item
 window.editItem = (index) => {
     const newName = prompt("Edit item name:", shoppingList[index].name);
     const newPrice = prompt("Edit price:", shoppingList[index].price);
@@ -62,13 +63,12 @@ window.editItem = (index) => {
     renderList();
 };
 
-const clearBtn.addEventListener('click', () => {
-    let shoppingList = [];
+//  Clear List
+clearBtn.addEventListener('click', () => {
+    shoppingList = [];
     renderList();
 });
 
 // Initial Render
 renderList();
- 
-console.log('shoppingList');
 
